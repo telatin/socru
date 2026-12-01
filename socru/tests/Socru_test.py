@@ -2,7 +2,13 @@ import unittest
 import os
 import shutil
 import filecmp
+import pytest
 from socru.Socru  import Socru
+
+pytestmark = pytest.mark.skipif(
+    shutil.which('makeblastdb') is None or shutil.which('blastn') is None,
+    reason='makeblastdb/blastn not found on PATH'
+)
 
 test_modules_dir = os.path.dirname(os.path.realpath(__file__))
 data_dir = os.path.join(test_modules_dir, 'data','socru')
