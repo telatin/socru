@@ -28,6 +28,12 @@ setup(
            'numpy',
            'matplotlib'
        ],
+    extras_require={
+        'dev': [
+            'pytest',
+            'pytest-cov',
+        ],
+    },
     package_data={'socru': ['data/*', 'data/*/*']},
     license='GPLv3',
     classifiers=[
