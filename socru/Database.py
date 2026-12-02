@@ -45,7 +45,7 @@ class Database:
         return output_prefix
     
     def __del__(self):
-        if os.path.exists(self.db_prefix):
+        if hasattr(self, 'db_prefix') and os.path.exists(self.db_prefix):
             shutil.rmtree(self.db_prefix)
         if os.path.exists(self.concat_fasta):
             os.remove(self.concat_fasta)
